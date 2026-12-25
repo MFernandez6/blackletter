@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { ErrorBanner } from "@/components/ui/error-banner";
 import { BlackletterMark } from "@/components/brand/blackletter-mark";
 import { BlacklineLogo } from "@/components/brand/blackline-mark";
+import { establishSuiteSession } from "@/lib/suite-client";
 
 type LoginValues = z.infer<typeof loginSchema>;
 
@@ -67,6 +68,7 @@ export default function LoginForm() {
       if (res.error === "MFA_INVALID") setOtp("");
       return;
     }
+    await establishSuiteSession();
     router.push("/dashboard");
     router.refresh();
   }

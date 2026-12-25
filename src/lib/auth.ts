@@ -58,6 +58,12 @@ export const authOptions: NextAuthOptions = {
     signIn: "/login",
     error: "/login",
   },
+  events: {
+    async signOut() {
+      const { clearSuiteSession } = await import("@/lib/suite-session");
+      clearSuiteSession();
+    },
+  },
   providers: [
     CredentialsProvider({
       name: "Credentials",

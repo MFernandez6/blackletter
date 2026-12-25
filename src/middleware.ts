@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { suiteCookiePresent } from "@/lib/suite-cookie";
 
 /**
  * Edge-safe gate only. Do not use `next-auth/middleware` here — it calls
@@ -14,6 +15,11 @@ export function middleware(req: NextRequest) {
     req.cookies.get("next-auth.session-token")?.value;
 
   if (token) return NextResponse.next();
+
+  if (suiteCookiePresent(req.cookies)) {
+    const next = `${req.nextUrl.pathname}${req.nextUrl.search}`;
+    return NextResponse.redirect(new URL(`/api/suite/continue?callbackUrl=${encodeURIComponent(next)}`, req.url));
+  }
 
   const login = new URL("/login", req.url);
   return NextResponse.redirect(login);
